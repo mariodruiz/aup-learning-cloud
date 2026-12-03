@@ -12,7 +12,11 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends software-properties-common \
     && add-apt-repository -y ppa:lemonade-team/stable \
     && apt-get update \
-    && apt-get install -y --no-install-recommends lemonade-server \
+    && apt-get install -y --no-install-recommends \
+      lemonade-server \
+      libvulkan1 \
+      mesa-vulkan-drivers \
+      vulkan-tools \
     && rm -rf /var/lib/apt/lists/*
 
 # Keep the ROCm torch from the base image.
@@ -35,6 +39,10 @@ print('torchaudio==' + version('torchaudio'))" > /opt/torch-constraints.txt \
       huggingface_hub \
     && python3 -c \
       "import torch; assert torch.version.hip, 'RAG dependencies replaced ROCm torch'; print('RAG ROCm environment OK:', torch.__version__)"
+
+# TokenTextSplitter in notebook 01 otherwise downloads this encoding at runtime.
+ENV TIKTOKEN_CACHE_DIR=/opt/tiktoken-cache
+RUN python3 -c "import tiktoken; tiktoken.get_encoding('gpt2')"
 
 # Outside /home/jovyan, which the user PVC masks. The defaults raise llama.cpp's
 # batch to 2048 because nomic must embed each input in a single batch.
