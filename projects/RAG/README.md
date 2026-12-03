@@ -3,17 +3,21 @@
 Complete the notebooks in order:
 
 0. `00.chatbot-norag.ipynb`: a plain chatbot, and why it hallucinates
-1. `01.rag-chunking.ipynb`: fixed, recursive, semantic and LLM chunking
-2. `02.rag-prompts.ipynb`: prompt templates for RAG
+1. `01.rag-pipeline.ipynb`: a RAG pipeline that answers from the document
+2. `02.rag-chunking.ipynb`: fixed, recursive, semantic and LLM chunking
+3. `03.rag-prompts.ipynb`: prompt templates for RAG
 
 The notebooks come from
 [aup-ai-tutorials](https://github.com/AMDResearch/aup-ai-tutorials/tree/main/rag),
 retargeted at policy makers. Instead of the Vitis HLS User Guide they work on
 the European Commission's
 [proposal for the Cloud and AI Development Act (CADA)](https://digital-strategy.ec.europa.eu/en/library/proposal-cloud-and-ai-development-act-cada),
-COM(2026) 502. The image ships it in `data_cada/`, and `01.rag-chunking.ipynb`
-chunks its explanatory memorandum (pages 1-13). Upstream's fourth notebook, a full RAG
-pipeline with HyDE, is not part of this course.
+COM(2026) 502, which the image ships in `data_cada/`:
+
+- `01.rag-pipeline.ipynb` indexes the memorandum, recitals and articles
+  (pages 1-73). It is the plain RAG half of upstream's
+  `03.rag-pipeline-HyDE.ipynb`, without HyDE.
+- `02.rag-chunking.ipynb` chunks the explanatory memorandum (pages 1-13).
 
 The questions, the system prompt and the LLM-chunking prompt are rewritten for
 this document. Unlike upstream, the notebooks have no setup step: the image

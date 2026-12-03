@@ -40,7 +40,7 @@ print('torchaudio==' + version('torchaudio'))" > /opt/torch-constraints.txt \
     && python3 -c \
       "import torch; assert torch.version.hip, 'RAG dependencies replaced ROCm torch'; print('RAG ROCm environment OK:', torch.__version__)"
 
-# TokenTextSplitter in notebook 01 otherwise downloads this encoding at runtime.
+# TokenTextSplitter in notebook 02 otherwise downloads this encoding at runtime.
 ENV TIKTOKEN_CACHE_DIR=/opt/tiktoken-cache
 RUN python3 -c "import tiktoken; tiktoken.get_encoding('gpt2')"
 
